@@ -7,6 +7,8 @@ plugins {
 kotlin {
     jvm()
 
+    jvmToolchain(17)
+
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
