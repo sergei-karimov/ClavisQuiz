@@ -991,10 +991,12 @@ class IntegrationSmokeTest {
 }
 ```
 
-- [ ] **Step 2: Run the test to verify it fails (before this test existed, nothing wired these pieces together — run once now to confirm it fails only if you introduced a typo, otherwise skip straight to running it green since Tasks 2-5 already pass individually)**
+- [ ] **Step 2: Run the test**
+
+All underlying pieces (`DeckParser`, `QuizSessionFactory`, `AnswerMatcher`, `HistoryRepository`) already exist and are unit-tested from Tasks 2-5 — this test only wires them together, so it is expected to pass on the first run rather than fail first. If it fails, that indicates a genuine integration bug (e.g. a naming/type mismatch between tasks) to fix before proceeding.
 
 Run: `.\gradlew.bat :shared:jvmTest --tests "com.clavisquiz.IntegrationSmokeTest"`
-Expected: BUILD SUCCESSFUL, 1 test passed (all underlying pieces already exist and work from Tasks 2-5; this test only wires them together, so it should pass immediately).
+Expected: BUILD SUCCESSFUL, 1 test passed.
 
 - [ ] **Step 3: Run the entire shared module test suite**
 

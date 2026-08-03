@@ -1,0 +1,33 @@
+CREATE TABLE sessionHistory (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    completedAt INTEGER NOT NULL,
+    totalQuestions INTEGER NOT NULL,
+    correctCount INTEGER NOT NULL
+);
+
+CREATE TABLE missedQuestion (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    sessionId INTEGER NOT NULL,
+    questionId TEXT NOT NULL,
+    questionText TEXT NOT NULL,
+    userAnswer TEXT NOT NULL,
+    correctAnswer TEXT NOT NULL,
+    FOREIGN KEY(sessionId) REFERENCES sessionHistory(id)
+);
+
+insertSession:
+INSERT INTO sessionHistory(completedAt, totalQuestions, correctCount)
+VALUES (?, ?, ?);
+
+lastInsertRowId:
+SELECT last_insert_rowid();
+
+insertMissedQuestion:
+INSERT INTO missedQuestion(sessionId, questionId, questionText, userAnswer, correctAnswer)
+VALUES (?, ?, ?, ?, ?);
+
+selectAllSessions:
+SELECT * FROM sessionHistory ORDER BY completedAt DESC;
+
+selectMissedQuestionsForSession:
+SELECT * FROM missedQuestion WHERE sessionId = :sessionId;
