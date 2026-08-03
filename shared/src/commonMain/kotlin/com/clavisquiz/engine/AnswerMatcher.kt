@@ -12,6 +12,8 @@ object AnswerMatcher {
     }
 
     fun isCorrect(userAnswer: String, correctAnswer: String): Boolean {
-        return normalize(userAnswer) == normalize(correctAnswer)
+        val normalizedUser = normalize(userAnswer)
+        if (normalizedUser.isEmpty()) return false
+        return normalizedUser == normalize(correctAnswer)
     }
 }

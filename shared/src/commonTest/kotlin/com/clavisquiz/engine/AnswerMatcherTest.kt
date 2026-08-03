@@ -38,6 +38,13 @@ class AnswerMatcherTest {
     }
 
     @Test
+    fun emptyUserAnswerNeverMatchesEvenAPunctuationOnlyCorrectAnswer() {
+        assertFalse(AnswerMatcher.isCorrect("", "..."))
+        assertFalse(AnswerMatcher.isCorrect("   ", "..."))
+        assertFalse(AnswerMatcher.isCorrect("...", "..."))
+    }
+
+    @Test
     fun internalRepeatedWhitespaceIsCollapsed() {
         assertTrue(AnswerMatcher.isCorrect("present   everywhere", "present everywhere"))
     }
