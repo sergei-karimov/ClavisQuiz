@@ -28,16 +28,19 @@ class HistoryRepository(driverFactory: DatabaseDriverFactory) {
     private val queries = database.clavisQuizQueries
 
     fun recordSession(result: SessionResult): Long {
-        queries.insertSession(result.completedAt, result.totalQuestions.toLong(), result.correctCount.toLong())
-        val sessionId = queries.lastInsertRowId().executeAsOne()
-        result.missed.forEach { missed ->
-            queries.insertMissedQuestion(
-                sessionId,
-                missed.questionId,
-                missed.questionText,
-                missed.userAnswer,
-                missed.correctAnswer,
-            )
+        var sessionId = 0L
+        queries.transaction {
+            queries.insertSession(result.completedAt, result.totalQuestions.toLong(), result.correctCount.toLong())
+            sessionId = queries.lastInsertRowId().executeAsOne()
+            result.missed.forEach { missed ->
+                queries.insertMissedQuestion(
+                    sessionId,
+                    missed.questionId,
+                    missed.questionText,
+                    missed.userAnswer,
+                    missed.correctAnswer,
+                )
+            }
         }
         return sessionId
     }
