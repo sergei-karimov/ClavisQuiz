@@ -12,6 +12,7 @@ import com.clavisquiz.model.QuestionMode
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class IntegrationSmokeTest {
@@ -43,22 +44,54 @@ class IntegrationSmokeTest {
         assertEquals(10, session.questions.size)
         val manualCount = session.questions.count { it.mode == QuestionMode.MANUAL_ENTRY }
         assertTrue(manualCount in 3..7)
+        // Both branches below are guaranteed to run at least once: manualCount is in [3, 7],
+        // so the multiple-choice count (10 - manualCount) is also in [3, 7].
 
+        // Deterministically get exactly one manual-entry question and one multiple-choice
+        // question wrong (by encounter order, not randomly), and answer everything else
+        // correctly, so the test exercises both the "correct" and "missed" paths for both
+        // question modes without ever being tautological.
+        var manualWronged = false
+        var mcWronged = false
         var correctCount = 0
         val missed = mutableListOf<MissedAnswer>()
         for (sq in session.questions) {
-            val correctText = sq.question.answers[sq.question.correctIndex]
-            val isCorrect = when (sq.mode) {
-                QuestionMode.MULTIPLE_CHOICE -> true
-                QuestionMode.MANUAL_ENTRY -> AnswerMatcher.isCorrect("  $correctText.  ", correctText)
-            }
-            if (isCorrect) {
-                correctCount++
-            } else {
-                missed.add(MissedAnswer(sq.question.id, sq.question.text, "wrong answer", correctText))
+            when (sq.mode) {
+                QuestionMode.MANUAL_ENTRY -> {
+                    val correctText = sq.question.answers[sq.question.correctIndex]
+                    if (!manualWronged) {
+                        manualWronged = true
+                        val wrongText = "definitely not the right answer"
+                        assertFalse(AnswerMatcher.isCorrect(wrongText, correctText))
+                        missed.add(MissedAnswer(sq.question.id, sq.question.text, wrongText, correctText))
+                    } else {
+                        assertTrue(AnswerMatcher.isCorrect("  $correctText.  ", correctText))
+                        correctCount++
+                    }
+                }
+                QuestionMode.MULTIPLE_CHOICE -> {
+                    val shuffledAnswers = sq.shuffledAnswers!!
+                    val correctIndex = sq.correctShuffledIndex!!
+                    val correctText = shuffledAnswers[correctIndex]
+                    if (!mcWronged) {
+                        mcWronged = true
+                        val wrongIndex = (correctIndex + 1) % shuffledAnswers.size
+                        val chosenText = shuffledAnswers[wrongIndex]
+                        assertTrue(chosenText != correctText)
+                        missed.add(MissedAnswer(sq.question.id, sq.question.text, chosenText, correctText))
+                    } else {
+                        val chosenText = shuffledAnswers[correctIndex]
+                        assertEquals(correctText, chosenText)
+                        correctCount++
+                    }
+                }
             }
         }
-        assertEquals(10, correctCount)
+        assertTrue(manualWronged)
+        assertTrue(mcWronged)
+        val wrongCount = 2
+        assertEquals(10 - wrongCount, correctCount)
+        assertEquals(wrongCount, missed.size)
 
         val repo = HistoryRepository(DatabaseDriverFactory(":memory:"))
         val sessionId = repo.recordSession(
@@ -72,7 +105,17 @@ class IntegrationSmokeTest {
 
         val history = repo.getSessionHistory()
         assertEquals(1, history.size)
-        assertEquals(10, history[0].correctCount)
-        assertEquals(0, repo.getMissedQuestions(sessionId).size)
+        assertEquals(10 - wrongCount, history[0].correctCount)
+
+        val storedMissed = repo.getMissedQuestions(sessionId)
+        assertEquals(wrongCount, storedMissed.size)
+        val expectedByQuestionId = missed.associateBy { it.questionId }
+        for (stored in storedMissed) {
+            val expected = expectedByQuestionId.getValue(stored.questionId)
+            assertEquals(expected.questionText, stored.questionText)
+            assertEquals(expected.userAnswer, stored.userAnswer)
+            assertEquals(expected.correctAnswer, stored.correctAnswer)
+        }
+        assertEquals(expectedByQuestionId.keys, storedMissed.map { it.questionId }.toSet())
     }
 }
