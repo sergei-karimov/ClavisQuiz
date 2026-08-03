@@ -77,4 +77,15 @@ class DeckParserTest {
         val result = DeckParser.parse(json)
         assertTrue(result is DeckParseResult.Failure)
     }
+
+    @Test
+    fun blankQuestionTextFails() {
+        val json = """
+            {"deck": [
+                {"id": "q1", "question": "  ", "answers": ["a", "b", "c", "d"], "correctIndex": 0}
+            ]}
+        """.trimIndent()
+        val result = DeckParser.parse(json)
+        assertTrue(result is DeckParseResult.Failure)
+    }
 }
