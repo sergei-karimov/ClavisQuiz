@@ -12,10 +12,13 @@ import com.clavisquiz.android.theme.ClavisQuizTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val app = application as ClavisQuizApplication
         setContent {
             ClavisQuizTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    Text("ClavisQuiz")
+                    val message = app.deckLoadError?.let { "Error: $it" }
+                        ?: "Loaded ${app.deck.size} questions"
+                    Text(message)
                 }
             }
         }
