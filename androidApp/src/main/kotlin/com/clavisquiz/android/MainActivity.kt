@@ -11,14 +11,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.clavisquiz.android.navigation.Routes
 import com.clavisquiz.android.theme.ClavisQuizTheme
 import com.clavisquiz.android.theme.ThemePreference
 import com.clavisquiz.android.ui.home.HomeScreen
 import com.clavisquiz.android.ui.loaderror.LoadErrorScreen
+import com.clavisquiz.android.ui.question.QuestionScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,6 +61,22 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onOpenHistory = {
                                     navController.navigate(Routes.HISTORY)
+                                },
+                            )
+                        }
+                        composable(
+                            route = Routes.QUESTION,
+                            arguments = listOf(navArgument("sessionLength") { type = NavType.IntType }),
+                        ) { backStackEntry ->
+                            val sessionLength = backStackEntry.arguments?.getInt("sessionLength") ?: app.deck.size
+                            QuestionScreen(
+                                deck = app.deck,
+                                sessionLength = sessionLength,
+                                historyRepository = app.historyRepository,
+                                onSessionComplete = { sessionId ->
+                                    navController.navigate(Routes.results(sessionId, sessionLength)) {
+                                        popUpTo(Routes.HOME)
+                                    }
                                 },
                             )
                         }
