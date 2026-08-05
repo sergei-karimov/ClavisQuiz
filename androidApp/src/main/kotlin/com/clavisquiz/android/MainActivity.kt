@@ -22,6 +22,7 @@ import com.clavisquiz.android.theme.ThemePreference
 import com.clavisquiz.android.ui.home.HomeScreen
 import com.clavisquiz.android.ui.loaderror.LoadErrorScreen
 import com.clavisquiz.android.ui.question.QuestionScreen
+import com.clavisquiz.android.ui.results.ResultsScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -76,6 +77,30 @@ class MainActivity : ComponentActivity() {
                                 onSessionComplete = { sessionId ->
                                     navController.navigate(Routes.results(sessionId, sessionLength)) {
                                         popUpTo(Routes.HOME)
+                                    }
+                                },
+                            )
+                        }
+                        composable(
+                            route = Routes.RESULTS,
+                            arguments = listOf(
+                                navArgument("sessionId") { type = NavType.LongType },
+                                navArgument("sessionLength") { type = NavType.IntType },
+                            ),
+                        ) { backStackEntry ->
+                            val sessionId = backStackEntry.arguments?.getLong("sessionId") ?: 0L
+                            val sessionLength = backStackEntry.arguments?.getInt("sessionLength") ?: app.deck.size
+                            ResultsScreen(
+                                sessionId = sessionId,
+                                historyRepository = app.historyRepository,
+                                onNewSession = {
+                                    navController.navigate(Routes.question(sessionLength)) {
+                                        popUpTo(Routes.HOME)
+                                    }
+                                },
+                                onHome = {
+                                    navController.navigate(Routes.HOME) {
+                                        popUpTo(Routes.HOME) { inclusive = true }
                                     }
                                 },
                             )
