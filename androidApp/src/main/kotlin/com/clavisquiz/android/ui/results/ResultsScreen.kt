@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import com.clavisquiz.data.HistoryRepository
+import com.clavisquiz.data.SessionResult
 
 @Composable
 fun ResultsScreen(
@@ -25,10 +26,11 @@ fun ResultsScreen(
     historyRepository: HistoryRepository,
     onNewSession: () -> Unit,
     onHome: () -> Unit,
+    inMemoryResult: SessionResult? = null,
 ) {
     val viewModel: ResultsViewModel = viewModel(
         factory = viewModelFactory {
-            initializer { ResultsViewModel(sessionId, historyRepository) }
+            initializer { ResultsViewModel(sessionId, historyRepository, inMemoryResult) }
         }
     )
     val summary = viewModel.summary

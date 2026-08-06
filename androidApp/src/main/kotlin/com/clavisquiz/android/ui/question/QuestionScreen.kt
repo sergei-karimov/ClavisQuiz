@@ -26,6 +26,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import com.clavisquiz.data.HistoryRepository
+import com.clavisquiz.data.SessionResult
 import com.clavisquiz.model.Question
 import com.clavisquiz.model.QuestionMode
 
@@ -34,7 +35,7 @@ fun QuestionScreen(
     deck: List<Question>,
     sessionLength: Int,
     historyRepository: HistoryRepository,
-    onSessionComplete: (sessionId: Long) -> Unit,
+    onSessionComplete: (sessionId: Long, inMemoryFallback: SessionResult?) -> Unit,
 ) {
     val viewModel: QuestionViewModel = viewModel(
         factory = viewModelFactory {
@@ -43,7 +44,7 @@ fun QuestionScreen(
     )
 
     LaunchedEffect(viewModel.completedSessionId) {
-        viewModel.completedSessionId?.let { onSessionComplete(it) }
+        viewModel.completedSessionId?.let { onSessionComplete(it, viewModel.inMemoryFallback) }
     }
 
     val question = viewModel.currentQuestion
@@ -68,7 +69,7 @@ fun QuestionScreen(
 
             if (question.mode == QuestionMode.MULTIPLE_CHOICE) {
                 val shuffledAnswers = question.shuffledAnswers!!
-                LazyColumn {
+                LazyColumn(modifier = Modifier.weight(1f, fill = false)) {
                     items(shuffledAnswers.size) { index ->
                         val answerText = shuffledAnswers[index]
                         Card(

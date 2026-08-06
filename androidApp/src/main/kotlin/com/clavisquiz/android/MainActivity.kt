@@ -76,7 +76,10 @@ class MainActivity : ComponentActivity() {
                                 deck = app.deck,
                                 sessionLength = sessionLength,
                                 historyRepository = app.historyRepository,
-                                onSessionComplete = { sessionId ->
+                                onSessionComplete = { sessionId, inMemoryFallback ->
+                                    if (inMemoryFallback != null) {
+                                        app.lastInMemoryResult = inMemoryFallback
+                                    }
                                     navController.navigate(Routes.results(sessionId, sessionLength)) {
                                         popUpTo(Routes.HOME)
                                     }
@@ -95,6 +98,11 @@ class MainActivity : ComponentActivity() {
                             ResultsScreen(
                                 sessionId = sessionId,
                                 historyRepository = app.historyRepository,
+                                inMemoryResult = if (sessionId == Routes.UNSAVED_SESSION_ID) {
+                                    app.lastInMemoryResult
+                                } else {
+                                    null
+                                },
                                 onNewSession = {
                                     navController.navigate(Routes.question(sessionLength)) {
                                         popUpTo(Routes.HOME)
