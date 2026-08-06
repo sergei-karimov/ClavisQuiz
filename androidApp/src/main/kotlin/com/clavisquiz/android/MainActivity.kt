@@ -19,6 +19,8 @@ import androidx.navigation.navArgument
 import com.clavisquiz.android.navigation.Routes
 import com.clavisquiz.android.theme.ClavisQuizTheme
 import com.clavisquiz.android.theme.ThemePreference
+import com.clavisquiz.android.ui.history.HistoryScreen
+import com.clavisquiz.android.ui.historydetail.HistoryDetailScreen
 import com.clavisquiz.android.ui.home.HomeScreen
 import com.clavisquiz.android.ui.loaderror.LoadErrorScreen
 import com.clavisquiz.android.ui.question.QuestionScreen
@@ -103,6 +105,25 @@ class MainActivity : ComponentActivity() {
                                         popUpTo(Routes.HOME) { inclusive = true }
                                     }
                                 },
+                            )
+                        }
+                        composable(Routes.HISTORY) {
+                            HistoryScreen(
+                                historyRepository = app.historyRepository,
+                                onOpenSession = { sessionId ->
+                                    navController.navigate(Routes.historyDetail(sessionId))
+                                },
+                            )
+                        }
+                        composable(
+                            route = Routes.HISTORY_DETAIL,
+                            arguments = listOf(navArgument("sessionId") { type = NavType.LongType }),
+                        ) { backStackEntry ->
+                            val sessionId = backStackEntry.arguments?.getLong("sessionId") ?: 0L
+                            HistoryDetailScreen(
+                                sessionId = sessionId,
+                                historyRepository = app.historyRepository,
+                                onBack = { navController.popBackStack() },
                             )
                         }
                     }
