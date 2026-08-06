@@ -1,0 +1,24 @@
+{
+  "deck": [
+    {"id": "term_001", "question": "What does \"ubiquitous\" mean?", "answers": ["Present everywhere", "Rare and unusual", "Hidden or secret", "Temporary"], "correctIndex": 0},
+    {"id": "term_002", "question": "What does \"arbitrary\" mean?", "answers": ["Based on random choice, not reason", "Carefully planned", "Urgent", "Final and unchangeable"], "correctIndex": 0},
+    {"id": "term_003", "question": "What does \"candid\" mean?", "answers": ["Honest and direct", "Hidden", "Slow to respond", "Overly formal"], "correctIndex": 0},
+    {"id": "term_004", "question": "What does \"diligent\" mean?", "answers": ["Careful and hard-working", "Lazy", "Angry", "Shy"], "correctIndex": 0},
+    {"id": "term_005", "question": "What does \"eloquent\" mean?", "answers": ["Fluent and persuasive in speech", "Confused", "Quiet", "Brief"], "correctIndex": 0},
+    {"id": "term_006", "question": "What does \"frugal\" mean?", "answers": ["Careful with money", "Wasteful", "Generous", "Wealthy"], "correctIndex": 0},
+    {"id": "term_007", "question": "What does \"gregarious\" mean?", "answers": ["Sociable, enjoys company", "Shy", "Angry", "Tired"], "correctIndex": 0},
+    {"id": "term_008", "question": "What does \"hostile\" mean?", "answers": ["Unfriendly, antagonistic", "Friendly", "Neutral", "Curious"], "correctIndex": 0},
+    {"id": "term_009", "question": "What does \"immense\" mean?", "answers": ["Huge", "Tiny", "Average", "Brief"], "correctIndex": 0},
+    {"id": "term_010", "question": "What does \"jubilant\" mean?", "answers": ["Joyful, triumphant", "Sad", "Tired", "Angry"], "correctIndex": 0},
+    {"id": "term_011", "question": "What does \"lucid\" mean?", "answers": ["Clear and easy to understand", "Confusing", "Loud", "Ancient"], "correctIndex": 0},
+    {"id": "term_012", "question": "What does \"meticulous\" mean?", "answers": ["Very careful and precise", "Careless", "Fast", "Loud"], "correctIndex": 0},
+    {"id": "term_013", "question": "What does \"novice\" mean?", "answers": ["A beginner", "An expert", "A leader", "A critic"], "correctIndex": 0},
+    {"id": "term_014", "question": "What does \"obsolete\" mean?", "answers": ["No longer in use", "Brand new", "Expensive", "Popular"], "correctIndex": 0},
+    {"id": "term_015", "question": "What does \"pragmatic\" mean?", "answers": ["Practical, focused on results", "Idealistic", "Emotional", "Careless"], "correctIndex": 0},
+    {"id": "term_016", "question": "What does \"resilient\" mean?", "answers": ["Able to recover quickly", "Fragile", "Slow", "Stubborn"], "correctIndex": 0},
+    {"id": "term_017", "question": "What does \"subtle\" mean?", "answers": ["Not obvious, delicate", "Loud", "Obvious", "Harsh"], "correctIndex": 0},
+    {"id": "term_018", "question": "What does \"tenacious\" mean?", "answers": ["Persistent, holding firm", "Easily discouraged", "Careless", "Shy"], "correctIndex": 0},
+    {"id": "term_019", "question": "What does \"vivid\" mean?", "answers": ["Bright and clear", "Dull", "Faint", "Blurry"], "correctIndex": 0},
+    {"id": "term_020", "question": "What does \"zealous\" mean?", "answers": ["Very enthusiastic", "Indifferent", "Tired", "Calm"], "correctIndex": 0}
+  ]
+}
