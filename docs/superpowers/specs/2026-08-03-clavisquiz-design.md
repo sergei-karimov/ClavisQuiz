@@ -89,10 +89,14 @@ a Load Error screen instead of crashing (see Error Handling).
    smaller than 10 — see Error Handling).
 2. The engine randomly samples that many questions from the deck without
    repeats, and shuffles their order.
-3. From the sampled set, the engine randomly selects a count between **3 and
-   7** (inclusive) of those questions to present as **manual-entry**; the
-   rest remain multiple-choice. Because sessions are always ≥10 questions,
-   this range always fits within the session.
+3. Within the sampled set, questions are grouped into a repeating pattern:
+   a block of **3 to 7** (inclusive, re-rolled for each block) consecutive
+   multiple-choice questions, followed by exactly **one** manual-entry
+   question — repeating until the session is full. If the final block would
+   overrun the remaining questions, it is truncated to multiple-choice with
+   no manual entry added at the very end. A session always starts with a
+   multiple-choice block (manual-entry questions never appear first, and
+   never appear back-to-back).
 4. For multiple-choice questions, the 4 answer options are shuffled per
    question so the correct answer isn't always in the same position.
 
@@ -200,8 +204,8 @@ or → Home). History is reachable from Home and returns to Home.
   targets:
   - Deck JSON parsing & validation (valid deck, malformed entries, edge
     cases)
-  - Session generation (correct sample size; manual-entry count always in
-    [3, 7]; no duplicate questions)
+  - Session generation (correct sample size; multiple-choice blocks always
+    3-7 questions before each manual entry; no duplicate questions)
   - Answer normalization/matching (whitespace, punctuation stripping,
     case-insensitivity, all-punctuation input, etc.)
   - SQLDelight persistence (write/read round-trip for session history and

@@ -43,9 +43,12 @@ class IntegrationSmokeTest {
         val session = QuizSessionFactory.create(deck, sessionLength = 10, random = Random(42))
         assertEquals(10, session.questions.size)
         val manualCount = session.questions.count { it.mode == QuestionMode.MANUAL_ENTRY }
-        assertTrue(manualCount in 3..7)
-        // Both branches below are guaranteed to run at least once: manualCount is in [3, 7],
-        // so the multiple-choice count (10 - manualCount) is also in [3, 7].
+        // For a 10-question session, the block pattern (a 3-7-question multiple-choice block
+        // followed by exactly one manual-entry question, repeating) always yields 1 or 2 manual
+        // entries: the first block is at most 7 questions, so a manual entry always follows it;
+        // a second full cycle needs at least 3+1=4 more slots, which fits in the remaining 2-6,
+        // but a third cycle never fits. Both branches below are guaranteed to run at least once.
+        assertTrue(manualCount in 1..2)
 
         // Deterministically get exactly one manual-entry question and one multiple-choice
         // question wrong (by encounter order, not randomly), and answer everything else
